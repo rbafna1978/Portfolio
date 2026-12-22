@@ -236,14 +236,12 @@ function Page({ id, title, className = "", children }: { id: string; title: stri
 function About() {
   const card = ([title, text]: string[]) => <><h3 className="mb-1 text-xl font-semibold leading-tight">{title}</h3><p>{rich(text)}</p></>
   return (
-    <Page id="about" title="About" className={`about-page spread max-lg:space-y-10 ${about.photo ? "has-photo" : ""}`}>
-      {about.photo && (
-        <figure className="polaroid paper taped max-w-sm p-4 pb-5" style={tilt(-3, { "--tape-x": "-28px", "--tape-r": "-34deg" })}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- one lazy image; next/image would add client JS */}
-          <img src={about.photo.src} alt={about.photo.alt} loading="lazy" className="aspect-[4/5] w-full object-cover" />
-          <figcaption className="hand mt-3 text-center">Tempe, AZ</figcaption>
-        </figure>
-      )}
+    <Page id="about" title="About" className="about-page spread max-lg:space-y-10">
+      <figure className="polaroid paper taped max-w-sm p-4 pb-5" style={tilt(-3, { "--tape-x": "-28px", "--tape-r": "-34deg" })}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- one lazy image; next/image would add client JS */}
+        <img src={about.photo.src} alt={about.photo.alt} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+        <figcaption className="hand mt-3 text-center">{about.photo.caption}</figcaption>
+      </figure>
       <div className="move">
         <svg data-draw aria-hidden viewBox="0 0 520 130" className="ink mb-3 w-full max-w-[36rem] text-blue"><path strokeDasharray="12 9" d="M20 96Q160-30 330 44T490 70" /><path d="M468 52L492 71L464 86M12 88L28 104M28 88L12 104" /></svg>
         {card(about.move)}

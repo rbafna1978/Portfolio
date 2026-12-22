@@ -15,7 +15,7 @@ Light and dark themes, keyboard focus styles, a skip link and `prefers-reduced-m
 
 All content lives in [`data/constants.js`](data/constants.js). Array order is page order.
 Wrap text in `backticks` to highlight it.
-To show the photo in About, add it to `public/` and set `about.photo`.
+To change the About photo, replace `public/rishit.webp` and update `about.photo`.
 To update the resume, replace [`public/resume.pdf`](public/resume.pdf).
 
 ## Development
