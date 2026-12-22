@@ -67,7 +67,7 @@ function Row({ c }: { c: Case }) {
         <span className="project-title text-xl font-semibold leading-tight tracking-tight lg:col-span-5 lg:text-[1.625rem]">{c.title}</span>
         <span className="hidden text-fg/70 lg:col-span-3 lg:block">{c.kind}</span>
         <span className="lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:pr-9">{rich(c.result)}</span>
-        <span aria-hidden className="project-mark col-start-2 row-span-2 row-start-1 self-center justify-self-end lg:col-start-12 lg:row-span-1" />
+        <span aria-hidden className="project-mark col-start-2 row-start-1 row-end-3 self-center justify-self-end lg:col-start-12 lg:row-end-2" />
       </summary>
       <div className={`${GRID} pb-10 pt-3 lg:pb-14 lg:pt-5`}>
         <h3 className="sr-only">{c.title}</h3>

@@ -86,9 +86,15 @@ details[id] {
   transition: color 0.15s;
 }
 
-.project[open] .project-title,
-.project summary:hover .project-title {
+.project[open] .project-title {
   color: var(--lime);
+}
+
+/* touch screens keep :hover after a tap, which would leave a closed row lime */
+@media (hover: hover) {
+  .project summary:hover .project-title {
+    color: var(--lime);
+  }
 }
 
 .project-mark {
