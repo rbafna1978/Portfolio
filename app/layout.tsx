@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Bebas_Neue, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Bebas_Neue, Covered_By_Your_Grace, IBM_Plex_Sans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 
 const bebasNeue = Bebas_Neue({
@@ -12,43 +12,31 @@ const bebasNeue = Bebas_Neue({
 
 const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-ibm-plex-sans",
   display: "swap",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const handwriting = Covered_By_Your_Grace({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-ibm-plex-mono",
+  weight: "400",
+  variable: "--font-handwriting",
   display: "swap",
 });
 
+const title = "Rishit Bafna | Backend and ML systems";
+const description =
+  "I build backend and ML systems and care about what happens when they fail. MS CS at ASU, graduating May 2027. Looking for new grad roles, open to relocation.";
+const images = [
+  { url: "/og-image.png", width: 1200, height: 630, alt: "Rishit Bafna, backend and ML systems. MS CS at ASU, graduating May 2027. Open to relocation." },
+];
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://rishitbafna.vercel.app"),
-  title: "Rishit Bafna | Portfolio",
-  description: "Rishit Bafna - software engineer focused on reliable systems and polished web products.",
-  openGraph: {
-    title: "Rishit Bafna | Portfolio",
-    description: "Software engineer focused on reliable systems and polished web products.",
-    url: "https://rishitbafna.vercel.app/",
-    siteName: "Rishit Bafna Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Rishit Bafna | Portfolio",
-    description: "Software engineer focused on reliable systems and polished web products.",
-    images: ["/og-image.png"],
-  },
+  title,
+  description,
+  openGraph: { title, description, url: "/", siteName: "Rishit Bafna", images, locale: "en_US", type: "website" },
+  twitter: { card: "summary_large_image", title, description, images },
 };
 
 export default function RootLayout({
@@ -59,7 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${bebasNeue.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} antialiased`}
+        className={`${bebasNeue.variable} ${ibmPlexSans.variable} ${handwriting.variable} antialiased`}
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           {children}
