@@ -293,17 +293,12 @@ del .ink {
   .spread-c > .learned { grid-area: 4 / 3 / 5 / 7; margin: 4.5rem 1rem 0 0; }
 
   .about-page > .title { grid-area: 1 / 1 / 2 / -1; }
-  .about-page > .move { grid-area: 2 / 1 / 3 / 8; }
   .about-page > .watches { grid-area: 1 / 10 / 3 / 13; }
-  .about-page > .f1-note { grid-area: 3 / 2 / 4 / 7; }
-  .about-page > .critic { grid-area: 3 / 7 / 5 / 12; }
-  .about-page > .venues { grid-area: 4 / 1 / 5 / 6; }
-
-  .has-photo > .polaroid { grid-area: 2 / 1 / 4 / 5; }
-  .has-photo > .move { grid-area: 2 / 5 / 3 / 10; }
-  .has-photo > .f1-note { grid-area: 3 / 5 / 4 / 9; }
-  .has-photo > .critic { grid-area: 3 / 9 / 5 / 13; }
-  .has-photo > .venues { grid-area: 4 / 2 / 5 / 8; }
+  .about-page > .polaroid { grid-area: 2 / 1 / 4 / 5; }
+  .about-page > .move { grid-area: 2 / 5 / 3 / 10; }
+  .about-page > .f1-note { grid-area: 3 / 5 / 4 / 9; }
+  .about-page > .critic { grid-area: 3 / 9 / 5 / 13; }
+  .about-page > .venues { grid-area: 4 / 2 / 5 / 8; }
 }
 
 /* motion: one settle on load, transform only so everything is painted from the first frame */

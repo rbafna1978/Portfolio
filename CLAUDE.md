@@ -43,7 +43,7 @@ Single-page portfolio on Next.js 15 (App Router), React 19, Tailwind CSS v4. No 
 ## Content updates
 
 - Projects: edit `caseStudies` (array order is page order; a new project also needs an entry in `drawings` and a hero `Scrap`) or `smallerThings` in `data/constants.js`.
-- Photo: put a portrait in `public/` and set `about.photo`; the polaroid is hidden until then.
+- Photo: replace `public/rishit.webp` (4:5 crop, metadata stripped) and update `about.photo`.
 - Resume: replace `public/resume.pdf`; keep `Bio`, `experiences`, `education` and skills consistent with it.
 - `public/og-image.png` is a 1200x630 capture of the light first screen; retake it when the hero changes.
 

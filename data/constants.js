@@ -118,8 +118,8 @@ export const smallerThings = [
 ];
 
 export const about = {
-  // Drop a portrait in public/ and set this to { src: "/me.jpg", alt: "..." }. The polaroid stays hidden until then.
-  photo: /** @type {{ src: string, alt: string } | null} */ (null),
+  // 4:5 crop, metadata stripped
+  photo: { src: "/rishit.webp", alt: "Rishit in sunglasses, making a peace sign in front of snowy red rock at Bryce Canyon", caption: "Bryce Canyon" },
   move: ["Mumbai to Tempe at 17", "I moved on my own to study CS at ASU. I finished my BS in 2025, cum laude, and I'm now in the MS."],
   watches: ["Mechanical watches", "They keep time with no battery and fail predictably. That's roughly how I want my systems to behave."],
   f1: ["F1", "I read Imperial and Mercedes' RL race-strategy paper, thought it `left a lot on the table`, and built a bigger version."],
