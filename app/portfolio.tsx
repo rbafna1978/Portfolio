@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { about, Bio, caseStudies, now, offTheClock, smallerThings } from "@/data/constants"
+import { about, Bio, caseStudies, education, experiences, now, offTheClock, skills, smallerThings } from "@/data/constants"
 import { Nav, Reveal, ThemeToggle } from "./chrome"
 
 const external = { target: "_blank", rel: "noreferrer" }
@@ -162,6 +162,73 @@ function Now() {
   )
 }
 
+/* --------------------------------------------- experience, education, contact */
+function Experience() {
+  return (
+    <Section id="experience" title="Experience">
+      <div className="mt-6 max-w-[64rem]">
+        {experiences.map((e) => (
+          <article key={e.company} data-reveal className="grid gap-x-12 gap-y-3 border-t border-fg/10 py-7 first:border-t-0 md:grid-cols-[15rem_minmax(0,1fr)]">
+            <div>
+              <h3 className="font-semibold">{e.company}</h3>
+              <p className="text-sm text-fg/80">{e.role}</p>
+              <p className="mt-1 font-mono text-xs text-fg/70">{e.date}</p>
+            </div>
+            <ul className="space-y-3 leading-relaxed">
+              {e.points.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <h3 data-reveal className="mt-4 font-display text-3xl">Tools I use</h3>
+      <dl className="mt-3 max-w-[64rem]">
+        {skills.map(([k, v]) => (
+          <div key={k} className="grid gap-x-12 gap-y-1 border-t border-fg/10 py-3 md:grid-cols-[15rem_minmax(0,1fr)]">
+            <dt className="font-mono text-sm text-fg/70">{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
+  )
+}
+
+function Education() {
+  return (
+    <Section id="education" title="Education">
+      <div className="mt-6 max-w-[64rem]">
+        {education.map((e) => (
+          <div key={e.degree} data-reveal className="flex flex-wrap items-end justify-between gap-x-12 gap-y-3 border-t border-fg/10 py-6 first:border-t-0">
+            <div>
+              <h3 className="text-xl font-semibold">{e.degree}</h3>
+              <p className="text-fg/80">{e.school}</p>
+              <p className="mt-1 font-mono text-xs text-fg/70">{e.date}. {e.note}</p>
+            </div>
+            <p className="font-display text-5xl leading-none">{e.gpa} <span className="font-mono text-sm text-fg/70">GPA</span></p>
+          </div>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+function Contact() {
+  return (
+    <Section id="contact" title="Contact">
+      <div data-reveal>
+        <p className="mt-8 max-w-[42rem] text-lg leading-relaxed">
+          I&apos;m looking for a 2027 new grad role and I&apos;m open to relocating. Email is the best way to reach me.
+        </p>
+        <a href={`mailto:${Bio.email}`} className="mt-5 inline-flex min-h-11 items-center text-xl font-semibold underline decoration-red decoration-2 underline-offset-8 transition-colors hover:decoration-fg sm:text-3xl">{Bio.email}</a>
+        <div className="mt-6 flex flex-wrap gap-x-8">
+          <TextLinks title={Bio.name} links={[["Resume", Bio.resume], ["GitHub", Bio.github], ["LinkedIn", Bio.linkedin]]} />
+        </div>
+      </div>
+      <p className="mt-16 font-mono text-xs text-fg/70">© {Bio.name}</p>
+    </Section>
+  )
+}
+
 /* -------------------------------------------------------------------- page */
 export default function Portfolio() {
   return (
@@ -175,6 +242,9 @@ export default function Portfolio() {
         <Work />
         <About />
         <Now />
+        <Experience />
+        <Education />
+        <Contact />
       </main>
     </>
   )
