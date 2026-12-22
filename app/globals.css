@@ -51,15 +51,56 @@ body {
   font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
 }
 
-/* jump links: clear the fixed mobile bar */
-section[id] {
-  scroll-margin-top: 4rem;
+/* jump links: clear the sticky top bar */
+section[id],
+details[id] {
+  scroll-margin-top: 3.5rem;
 }
 
-@media (min-width: 1024px) {
-  section[id] {
-    scroll-margin-top: 0;
+/* page margins that also cap the content width, while rules stay full-bleed */
+.gutter {
+  padding-inline: max(1.25rem, calc((100% - 84rem) / 2));
+}
+
+@media (min-width: 64rem) {
+  .gutter {
+    padding-inline: max(3rem, calc((100% - 84rem) / 2));
   }
+}
+
+/* project rows */
+.project[open] {
+  box-shadow: inset 6px 0 0 var(--lime);
+}
+
+.project summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.project summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-title {
+  transition: color 0.15s;
+}
+
+.project[open] .project-title,
+.project summary:hover .project-title {
+  color: var(--lime);
+}
+
+.project-mark {
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 18px 2.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2.5px 18px no-repeat;
+}
+
+.project[open] .project-mark {
+  background: linear-gradient(currentColor, currentColor) center / 18px 2.5px no-repeat;
 }
 
 /* one entrance, transform only, so the name is painted from the first frame */
@@ -91,27 +132,18 @@ html:has(.menu[open]) {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible {
   outline: 2px solid var(--lime);
   outline-offset: 3px;
+}
+
+/* full-width rows: keep the ring on screen */
+summary:focus-visible {
+  outline-offset: -4px;
 }
 
 ::selection {
   background: var(--red);
   color: #fff;
-}
-
-/* theme switch: the new theme is revealed by a growing circle (see ThemeToggle) */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(root) {
-  z-index: 0;
-}
-
-::view-transition-new(root) {
-  z-index: 1;
 }
