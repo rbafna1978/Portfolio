@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { Bio, caseStudies, smallerThings } from "@/data/constants"
+import { about, Bio, caseStudies, now, offTheClock, smallerThings } from "@/data/constants"
 import { Nav, Reveal, ThemeToggle } from "./chrome"
 
 const external = { target: "_blank", rel: "noreferrer" }
@@ -133,6 +133,35 @@ function Work() {
   )
 }
 
+/* --------------------------------------------------------------- about, now */
+function About() {
+  return (
+    <Section id="about" title="About">
+      <div data-reveal className="mt-8 max-w-[42rem] space-y-5 text-lg leading-relaxed">
+        {about.map((t) => <p key={t}>{t}</p>)}
+      </div>
+    </Section>
+  )
+}
+
+function Now() {
+  return (
+    <Section id="now" title="Now">
+      <div data-reveal className="mt-8 grid max-w-[64rem] gap-x-12 gap-y-8 md:grid-cols-2">
+        <ul className="space-y-3 text-lg">
+          {now.map((t) => (
+            <li key={t} className="flex gap-3"><span aria-hidden className="mt-2.5 h-2 w-2 shrink-0 bg-lime" />{t}</li>
+          ))}
+        </ul>
+        <div>
+          <h3 className="font-mono text-sm text-fg/70">Off the clock</h3>
+          <p className="mt-2 leading-relaxed">{offTheClock}</p>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
 /* -------------------------------------------------------------------- page */
 export default function Portfolio() {
   return (
@@ -144,6 +173,8 @@ export default function Portfolio() {
       <main className="lg:pl-64">
         <Hero />
         <Work />
+        <About />
+        <Now />
       </main>
     </>
   )
