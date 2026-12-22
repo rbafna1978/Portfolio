@@ -73,7 +73,7 @@ export const caseStudies = [
       // DRAFT: problem statement
       ["Problem", "A team has to decide when to pit without knowing what the other 19 cars or the safety car will do."],
       ["What I built", "A 20-car multi-agent environment and PPO, both from scratch, on 188K laps from 172 races. Three sub-models sit alongside it, and each observation has 142 dimensions."],
-      ["Result", "The safety car model reaches 0.81 AUC. That's the only result I have so far."],
+      ["Result", "The safety car model reaches 0.81 AUC."],
       // DRAFT: stands in for "What I learned", since no lesson was provided
       ["Where it stands", "I'm still training the agent, so I have no race results to show yet."],
     ],

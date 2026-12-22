@@ -12,29 +12,31 @@ npm run lint    # eslint
 
 ## Architecture
 
-Single-page portfolio on Next.js 15 (App Router), React 19, Tailwind CSS v4, Motion (`motion/react`).
+Single-page portfolio on Next.js 15 (App Router), React 19, Tailwind CSS v4. No animation library.
 
 - `app/layout.tsx` — fonts (Bebas Neue, IBM Plex Sans/Mono via `next/font`), metadata, `ThemeProvider` (`next-themes`, class-based, default dark)
 - `app/page.tsx` — renders `<Portfolio />`
-- `app/portfolio.tsx` — client component containing every section (Hero, Cards, Proof, Education, Stack, Contact), the sidebar / mobile nav, cursor and theme toggle
-- `app/globals.css` — palette tokens: light on `:root`, dark on `.dark`; exposed to Tailwind as `bg-ink`, `text-fg`, `bg-card`
-- `data/constants.js` — all content (`Bio`, `skills`, `experiences`, `education`, `projects`)
+- `app/portfolio.tsx` — server component with every section (Hero, Work, About, Now, Experience, Education, Contact)
+- `app/chrome.tsx` — the only client code: sidebar / mobile menu, Tempe clock, theme toggle, scroll reveal
+- `app/globals.css` — palette tokens: light on `:root`, dark on `.dark`; exposed to Tailwind as `bg-ink`, `text-fg`, `bg-card`, `text-red`, `bg-lime`
+- `data/constants.js` — all content (`Bio`, `caseStudies`, `smallerThings`, `about`, `now`, `experiences`, `skills`, `education`); lines marked `DRAFT` await Rishit's approval
 
 `@/` maps to the project root.
 
 ## Conventions
 
 - **Colors**: never hardcode hex/white in components. Use the tokens (`text-fg`, `bg-ink`, `bg-card`) or CSS variables (`var(--red)`, `var(--lime)`, `var(--amber)`, `var(--blue)`, `var(--cyan)`, `var(--mint)`). For alpha on a variable use `color-mix`, not hex suffixes. Both themes must stay readable.
-- **Motion**: the page is wrapped in `<MotionConfig reducedMotion="user">`; continuous animations (marquees, scramble) also check `useReducedMotion()`. New animation must degrade gracefully.
-- **Easing**: `[0.22, 1, 0.36, 1]` (`EASE`).
+- **Motion**: animate only on entry, hover or click, and play it once. No loops. Add `data-reveal` for a scroll entrance; CSS animations go inside `prefers-reduced-motion: no-preference`. Never hide content before it animates.
+- **Easing**: `cubic-bezier(0.22, 1, 0.36, 1)` (`EASING`).
+- **Copy**: first person, short sentences, no em dashes, no buzzwords, only facts Rishit has stated. Headline numbers must be measured results.
 - **Accessibility**: keep one `h1` (screen-reader only, the visible name is decorative), tap targets >= 44px, text >= 12px and >= 60% opacity, hide decorative/duplicated content with `aria-hidden`.
-- **Performance**: Budget: ~160 kB first-load JS at time of writing (measured on the production build); avoid adding heavy dependencies. Pause off-screen animation loops.
+- **Performance**: Budget: ~160 kB first-load JS (currently 107 kB on the production build); avoid adding heavy dependencies. Keep sections server-rendered.
 
 ## Content updates
 
-- Projects: edit `projects` in `data/constants.js` (`order` controls sequence). Give new projects an entry in `META` in `app/portfolio.tsx` (headline metric, subtitle, accent color) or they fall back to a generic card.
+- Projects: edit `caseStudies` (array order is page order) or `smallerThings` in `data/constants.js`.
 - Resume: replace `public/resume.pdf`; keep `Bio`, `experiences`, `education` and skills consistent with it.
-- Education card details (GPA, coursework, MS start/end month) are in `Education()` in `app/portfolio.tsx`.
+- `public/og-image.png` is a 1200x630 capture of the hero; retake it when the hero copy changes.
 
 ## History
 

@@ -119,8 +119,9 @@ export function Nav() {
         </button>
       </header>
 
-      {/* native dialog: focus stays inside, Escape closes it, focus returns to the button */}
-      <dialog ref={menu} aria-label="Menu" className="menu m-0 h-dvh max-h-none w-full max-w-none bg-ink px-6 text-fg lg:hidden">
+      {/* native dialog: focus stays inside, Escape closes it, focus returns to the button.
+          Not hidden at lg: hiding an open modal would leave the page inert. */}
+      <dialog ref={menu} aria-label="Menu" className="menu m-0 h-dvh max-h-none w-full max-w-none bg-ink px-6 text-fg">
         <button onClick={() => menu.current?.close()} aria-label="Close menu" className={`absolute right-5 top-2.5 ${iconBtn}`}>
           <X size={18} aria-hidden />
         </button>
@@ -181,7 +182,7 @@ export function ThemeToggle() {
       ref={btn}
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className="fixed right-5 top-2.5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-fg/20 bg-ink transition-colors hover:border-fg/60 lg:top-5"
+      className="fixed right-5 top-2.5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-fg/20 bg-ink transition-colors hover:border-fg/60 lg:left-[11.75rem] lg:right-auto lg:top-6"
     >
       {dark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
     </button>

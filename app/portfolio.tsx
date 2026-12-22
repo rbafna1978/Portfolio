@@ -12,8 +12,8 @@ function Hero() {
   return (
     <section id="top" className="flex flex-col justify-center px-6 pb-12 pt-24 lg:min-h-[88svh] lg:px-12 lg:py-16">
       <h1 className="sr-only">{Bio.name}, backend and ML systems engineer</h1>
-      <div aria-hidden className="select-none overflow-hidden font-display text-[calc((100vw-3rem)/3.7)] leading-[0.86] lg:text-[min(17vw,14rem)]">
-        <div className="hero-name flex flex-wrap gap-x-[0.22em]">
+      <div aria-hidden className="select-none overflow-hidden font-display text-[min(26vw,8.5rem)] leading-[0.86] lg:text-[min(17vw,14rem)]">
+        <div className="hero-name flex flex-col gap-x-[0.22em] lg:flex-row">
           <span>{first}</span>
           <span className="text-red">{last}</span>
         </div>
@@ -217,7 +217,7 @@ function Contact() {
     <Section id="contact" title="Contact">
       <div data-reveal>
         <p className="mt-8 max-w-[42rem] text-lg leading-relaxed">
-          I&apos;m looking for a 2027 new grad role and I&apos;m open to relocating. Email is the best way to reach me.
+          I&apos;m looking for 2027 new grad roles and I&apos;m open to relocating.
         </p>
         <a href={`mailto:${Bio.email}`} className="mt-5 inline-flex min-h-11 items-center text-xl font-semibold underline decoration-red decoration-2 underline-offset-8 transition-colors hover:decoration-fg sm:text-3xl">{Bio.email}</a>
         <div className="mt-6 flex flex-wrap gap-x-8">
