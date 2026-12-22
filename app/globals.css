@@ -29,6 +29,10 @@
   --color-ink: var(--ink);
   --color-fg: var(--fg);
   --color-card: var(--card);
+  --color-red: var(--red);
+  --color-lime: var(--lime);
+  --font-display: var(--font-bebas-neue), sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), monospace;
 }
 
 html {
@@ -47,15 +51,43 @@ body {
   font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
 }
 
-/* jump links: clear the fixed mobile bar; on desktop pull the heading up so it doesn't land mid-screen */
+/* jump links: clear the fixed mobile bar */
 section[id] {
   scroll-margin-top: 4rem;
 }
 
 @media (min-width: 1024px) {
-  section[id]:not(#top) {
-    scroll-margin-top: -3rem;
+  section[id] {
+    scroll-margin-top: 0;
   }
+}
+
+/* one entrance, transform only, so the name is painted from the first frame */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .menu[open] {
+    animation: drop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(35%);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+html:has(.menu[open]) {
+  overflow: hidden;
 }
 
 a:focus-visible,
