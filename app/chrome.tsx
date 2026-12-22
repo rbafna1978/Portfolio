@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useTheme } from "next-themes"
 import { Moon, Sun } from "lucide-react"
+import { CIRCLE, Ink } from "./ink"
 
 const SECTIONS = [
   { id: "work", label: "Work" },
@@ -87,34 +88,56 @@ function ThemeToggle() {
   )
 }
 
+// Native button commands open and close the menu without JS; onClick covers browsers that lack them.
+const command = (command: string) => ({ command, commandfor: "menu" })
+
 export function TopBar() {
   const active = useActiveSection()
   const menu = useRef<HTMLDialogElement>(null)
-  const links = (className: string, onClick?: () => void) =>
-    SECTIONS.map((s) => (
-      <a key={s.id} href={`#${s.id}`} onClick={onClick} aria-current={active === s.id ? "true" : undefined} className={className}>{s.label}</a>
-    ))
+  const current = (id: string) => (active === id ? "true" : undefined)
 
   return (
     <header className="gutter sticky top-0 z-40 flex h-14 items-center justify-between bg-ink">
       <Clock />
       <div className="-mr-3 flex items-center gap-1">
         <nav aria-label="Sections" className="hidden gap-6 pr-3 lg:flex">
-          {links("inline-flex min-h-11 min-w-11 items-center justify-center decoration-lime decoration-[3px] underline-offset-4 transition-colors hover:text-lime aria-[current]:underline")}
+          {SECTIONS.map((s) => (
+            <a key={s.id} href={`#${s.id}`} aria-current={current(s.id)} className="inline-flex min-h-11 min-w-11 items-center justify-center decoration-lime decoration-[3px] underline-offset-4 transition-colors hover:text-lime aria-[current]:underline">{s.label}</a>
+          ))}
         </nav>
-        <button onClick={() => menu.current?.showModal()} aria-haspopup="dialog" className="min-h-11 px-3 lg:hidden">Menu</button>
+        <button {...command("show-modal")} onClick={() => menu.current?.open || menu.current?.showModal()} aria-haspopup="dialog" className="min-h-11 px-3 lg:hidden">Menu</button>
         <ThemeToggle />
       </div>
 
-      {/* native dialog: focus stays inside, Escape closes it, focus returns to the button.
+      {/* native dialog: focus stays inside, Escape or a tap outside closes it, focus returns to the button.
           Not hidden at lg: hiding an open modal would leave the page inert. */}
-      <dialog ref={menu} aria-label="Menu" className="menu m-0 h-dvh max-h-none w-full max-w-none bg-ink text-fg">
-        <div className="gutter flex h-14 items-center justify-end">
-          <button onClick={() => menu.current?.close()} className="-mr-3 min-h-11 px-3">Close</button>
+      <dialog ref={menu} id="menu" aria-label="Menu" className="menu" {...{ closedby: "any" }} onClick={(e) => {
+        // a tap beside the page, or on a section, closes it
+        if (e.target === e.currentTarget || (e.target as Element).closest("a")) e.currentTarget.close()
+      }}>
+        <div className="menu-page taped">
+          <div className="paper torn px-5 pt-7">
+            <div className="flex items-center justify-between">
+              <p className="title text-[3rem]!">Contents</p>
+              <button {...command("close")} onClick={() => menu.current?.close()} aria-label="Close menu" className="menu-mark relative -mr-2 flex h-12 w-12 items-center justify-center text-red">
+                <Ink box="0 0 24 24" d="M3 2Q12 13 22 21M21 3Q11 12 2 22" className="w-6" />
+                <Ink stretch box="0 0 200 50" d={CIRCLE} className="menu-circle" />
+              </button>
+            </div>
+            <nav aria-label="Sections" className="menu-lines mt-3">
+              {SECTIONS.map((s, i) => (
+                <a key={s.id} href={`#${s.id}`} aria-current={current(s.id)} className="menu-mark flex min-h-[3.25rem] items-center text-xl font-semibold">
+                  <span aria-hidden className="hand w-[4.5rem] flex-none">p. 0{i + 1}</span>
+                  <span className="relative">
+                    {s.label}
+                    <Ink stretch box="0 0 200 14" d="M3 8Q60 2 110 7T197 5M14 12Q90 7 170 11" className="menu-underline" />
+                    <Ink stretch box="0 0 200 50" d={CIRCLE} className="menu-circle" />
+                  </span>
+                </a>
+              ))}
+            </nav>
+          </div>
         </div>
-        <nav aria-label="Sections">
-          {links("gutter flex min-h-14 items-center border-t-2 border-fg text-xl font-semibold last:border-b-2 aria-[current]:text-lime", () => menu.current?.close())}
-        </nav>
       </dialog>
     </header>
   )

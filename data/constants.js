@@ -1,8 +1,7 @@
-// All site copy lives here. Lines marked DRAFT are waiting for Rishit's approval.
+// All site copy lives here.
 
 export const Bio = {
   name: "Rishit Bafna",
-  // DRAFT: trimmed to two sentences
   intro:
     "I'm Rishit. I build backend and ML systems, and the part I care about most is the one nobody demos: what happens when things fail.",
   // follows "MS CS at ASU, graduating May 2027,"
@@ -22,7 +21,6 @@ export const caseStudies = [
     kind: "Distributed systems",
     result: "`20 of 20` leader kills recovered, up from\u00a02",
     correction: ["", "zero data loss", "0 of 4,000 lost, measured"],
-    // DRAFT: problem statement
     problem: "A replicated store has to keep every write it has acknowledged, even when the leader dies.",
     trials: { total: 20, before: 2, after: 20 },
     tools: "Java, Raft, gRPC, Protocol Buffers",
@@ -40,7 +38,6 @@ export const caseStudies = [
     result: "`225 to 600` requests/s, and 0.929 PR-AUC held-out",
     correction: ["PR-AUC", "0.94", "0.929, held-out"],
     note: "225 to 600. good second half",
-    // DRAFT: problem statement
     problem: "A fraud model can look great in testing because a feature is quietly reading labels from the future.",
     tools: "Python, XGBoost, FastAPI, PostgreSQL, Redis, MLflow, Docker",
     story: [
@@ -56,13 +53,11 @@ export const caseStudies = [
     kind: "Reinforcement learning, ongoing",
     result: "`0.81` AUC on safety cars. Still training the agent.",
     note: "still in play",
-    // DRAFT: problem statement
     problem: "A team has to decide when to pit without knowing what the other 19 cars or the safety car will do.",
     tools: "Python, PyTorch, PPO",
     story: [
       ["What I built", "A 20-car multi-agent environment and PPO, both from scratch, on 188K laps from 172 races. Three sub-models sit alongside it, and each observation has 142 dimensions."],
       ["Result", "The safety car model reaches `0.81` AUC."],
-      // DRAFT: stands in for "What I learned", since no lesson was provided
       ["Where it stands", "I'm still training the agent, so I have no race results to show yet."],
     ],
     link: ["Code", "https://github.com/rbafna1978/f1_strategy"],
@@ -73,7 +68,6 @@ export const caseStudies = [
     kind: "CSE 575 team project",
     result: "`68%` right on 3,690 held-out games",
     note: "beat Elo 0.595 to 0.623. low score wins",
-    // DRAFT: problem statement
     problem: "Predict who wins an NBA game, and find out whether team chemistry helps.",
     tools: "Python, pandas, SciPy, scikit-learn, pytest", // from resume.pdf
     story: [
@@ -88,12 +82,10 @@ export const caseStudies = [
     kind: "CSE 572 team project, LLM agents",
     result: "Solved `22% vs 41%` of 99 held-out tasks",
     note: "22 - 41, our idea lost",
-    // DRAFT: problem statement
     problem: "We thought an LLM agent would do better if we clustered its failures before feeding them back.",
     story: [
       ["What I built", "The LLM agent evaluation pipeline, which ran on ASU's Sol supercomputer."],
       ["Result", "Our idea lost. Clustered and plain failure feedback solved `22% vs 41%` of 99 held-out tasks (Holm p = 0.02)."],
-      // DRAFT
       ["What I learned", "The evaluation has to be strict enough to prove us wrong. This one was."],
     ],
   },
@@ -129,9 +121,7 @@ export const about = {
   // Drop a portrait in public/ and set this to { src: "/me.jpg", alt: "..." }. The polaroid stays hidden until then.
   photo: /** @type {{ src: string, alt: string } | null} */ (null),
   move: ["Mumbai to Tempe at 17", "I moved on my own to study CS at ASU. I finished my BS in 2025, cum laude, and I'm now in the MS."],
-  // DRAFT: motive
   watches: ["Mechanical watches", "They keep time with no battery and fail predictably. That's roughly how I want my systems to behave."],
-  // DRAFT: motive
   f1: ["F1", "I read Imperial and Mercedes' RL race-strategy paper, thought it `left a lot on the table`, and built a bigger version."],
   critic: ["Self-appointed film critic and sports analyst", "I'm watching The Mentalist at the moment. I'm a Marvel fanatic, and I follow the NBA, F1, cricket and soccer."],
   venues: "I've worked event staff at ASU's music school venues, Katzin Concert Hall and Organ Hall, through school.",

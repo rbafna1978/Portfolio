@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react"
 import { about, Bio, caseStudies, education, experiences, now, skills, smallerThings } from "@/data/constants"
 import { Reveal, TopBar } from "./chrome"
+import { CIRCLE, Ink } from "./ink"
 
 const external = { target: "_blank", rel: "noreferrer" }
 const LINK = "inline-flex min-h-11 min-w-11 items-center font-semibold underline decoration-[3px] underline-offset-[5px] transition-colors hover:decoration-red"
@@ -20,12 +21,8 @@ const Wobble = () => (
   </svg>
 )
 
-function Ink({ box, d, stretch, className = "", style }: { box: string; d: string; stretch?: boolean; className?: string; style?: CSSProperties }) {
-  return <svg aria-hidden viewBox={box} preserveAspectRatio={stretch ? "none" : undefined} className={`ink ${className}`} style={style}><path d={d} /></svg>
-}
-
 const Ring = ({ children }: { children: ReactNode }) => (
-  <span className="circled">{children}<Ink stretch box="0 0 200 50" d="M22 9Q100-3 180 10Q206 26 170 41Q90 54 18 40Q-10 24 34 6Q70 0 120 3" /></span>
+  <span className="circled">{children}<Ink stretch box="0 0 200 50" d={CIRCLE} /></span>
 )
 
 // five-bar gates, with a fixed wobble so every render matches

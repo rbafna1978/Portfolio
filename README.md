@@ -35,6 +35,7 @@ app/
   page.tsx        renders <Portfolio />
   portfolio.tsx   all sections (server-rendered)
   chrome.tsx      top bar, mobile menu, clock, theme toggle, scroll reveal (client)
+  ink.tsx         hand-drawn SVG stroke
   globals.css     light/dark palette tokens and base styles
 data/constants.js all site content
 public/           resume.pdf, og-image.png

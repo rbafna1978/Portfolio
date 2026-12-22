@@ -18,8 +18,9 @@ Single-page portfolio on Next.js 15 (App Router), React 19, Tailwind CSS v4. No 
 - `app/page.tsx` — renders `<Portfolio />`
 - `app/portfolio.tsx` — server component with every section (Hero, Work, About, Now, Experience, Education, Contact) as an engineer's notebook. Drawings are inline SVG `Ink` strokes; each project is a `.spread` in one of three layouts (a, b, c)
 - `app/chrome.tsx` — the only client code: sticky top bar / mobile menu, Tempe clock, theme toggle, scroll reveal
+- `app/ink.tsx` — `Ink`, the hand-drawn SVG stroke shared by both
 - `app/globals.css` — palette tokens: light on `:root`, dark on `.dark`, plus notebook surfaces (`--paper`, `--sticky`, `--slip`, `--tape`, `--highlight`, `--rule`); exposed to Tailwind as `bg-ink`, `text-fg`, `bg-card`, `text-red`, `bg-lime`
-- `data/constants.js` — all content (`Bio`, `caseStudies`, `smallerThings`, `about`, `now`, `experiences`, `skills`, `education`); lines marked `DRAFT` await Rishit's approval
+- `data/constants.js` — all content (`Bio`, `caseStudies`, `smallerThings`, `about`, `now`, `experiences`, `skills`, `education`)
 
 `@/` maps to the project root.
 
@@ -33,6 +34,7 @@ Single-page portfolio on Next.js 15 (App Router), React 19, Tailwind CSS v4. No 
 - **Corrections**: exactly two, Raft ("zero data loss") and RiskStream ("0.94"). Both were real claims on the old resume and site. Never invent one.
 - **Humor**: only as short handwritten margin notes (`note`) and "the pundit's take" on What I learned.
 - **Off-grid**: tilt with the `rotate` property (`tilt()`), so `transform` stays free for motion. No two neighboring boxes should share a shape or angle. Drawings show real values only.
+- **Mobile menu**: a native `<dialog>` opened by `command`/`commandfor`, so it works without JS; the click handlers are for browsers without those attributes. Focus draws a circle, hover and the current section an underline.
 - **Contrast**: axe can't measure text on the grid background. Check with a flat `--ink` body, and again with the color where two `--rule` lines cross.
 - **Copy**: first person, short sentences, no em dashes, no buzzwords, only facts Rishit has stated. Results must be measured.
 - **Accessibility**: keep one `h1` (screen-reader only, the visible name is decorative), tap targets >= 44px, text >= 12px and >= 60% opacity, hide decorative/duplicated content with `aria-hidden`.
