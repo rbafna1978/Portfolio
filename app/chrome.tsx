@@ -15,7 +15,7 @@ const SECTIONS = [
 
 /* ------------------------------------------------------------------ reveal */
 // Plays one short entrance the first time a [data-reveal] element scrolls in. Content is never hidden
-// beforehand, so it stays readable without JS, in print and with reduced motion.
+// beforehand, so it stays readable without JS, in print and with reduced motion. [data-draw] strokes are drawn instead.
 export function Reveal() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -28,10 +28,13 @@ export function Reveal() {
         io.unobserve(target)
         // already on screen at load, or jumped past: leave it alone
         if (first || boundingClientRect.top < (rootBounds?.height ?? innerHeight) / 2) continue
-        target.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)" })
+        const frames = target.matches("[data-draw]")
+          ? [{ clipPath: "inset(-20% 100% -20% 0)" }, { clipPath: "inset(-20% -5% -20% 0)" }]
+          : [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }]
+        target.animate(frames, { duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)" })
       }
     })
-    document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el))
+    document.querySelectorAll("[data-reveal], [data-draw]").forEach((el) => io.observe(el))
     return () => io.disconnect()
   }, [])
   return null
@@ -62,14 +65,14 @@ function useActiveSection() {
 }
 
 function Clock() {
-  const [time, setTime] = useState("--:--:--")
+  const [time, setTime] = useState("--:--")
   useEffect(() => {
-    const tick = () => setTime(new Date().toLocaleTimeString("en-US", { timeZone: "America/Phoenix", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }))
+    const tick = () => setTime(new Date().toLocaleTimeString("en-US", { timeZone: "America/Phoenix", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }))
     tick()
     const id = setInterval(tick, 1000)
     return () => clearInterval(id)
   }, [])
-  return <div className="whitespace-nowrap text-fg/70">Tempe, AZ <span className="font-mono text-[0.94em]">{time}</span></div>
+  return <div className="hand whitespace-nowrap">Tempe, AZ {time}</div>
 }
 
 function ThemeToggle() {
