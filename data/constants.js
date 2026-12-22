@@ -105,13 +105,13 @@ export const caseStudies = [
     context: "CSE 572 team project",
     tags: [],
     hue: "var(--cyan)",
-    headline: { value: "22% vs 41%", label: "clustered vs plain feedback, 99 held-out tasks" },
+    headline: { value: "22% vs 41%", label: "of 99 held-out tasks solved, clustered vs plain feedback" },
     stats: [["Holm-corrected p", "0.02"]],
     story: [
       // DRAFT: problem statement
       ["Problem", "We thought an LLM agent would do better if we clustered its failures before feeding them back."],
       ["What I built", "The LLM agent evaluation pipeline, which ran on ASU's Sol supercomputer."],
-      ["Result", "Our idea lost. Clustered failure feedback scored 22% and plain failure feedback scored 41%."],
+      ["Result", "Our idea lost. Clustered and plain failure feedback solved 22% vs 41% of 99 held-out tasks."],
       // DRAFT
       ["What I learned", "The evaluation has to be strict enough to prove us wrong. This one was."],
     ],
